@@ -1,0 +1,2391 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes"
+    />
+    <title>POV PROJECTS · professional IDE</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Roboto+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <!-- CodeMirror for editor -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/dracula.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/clike/clike.min.js"></script>
+    <!-- Putter AI Serverless SDK -->
+    <script src="https://js.puter.com/v2/"></script>
+    <style>
+      /* ---------- CORPORATE PROFESSIONAL THEME ---------- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --bg-white: #ffffff;
+        --bg-light: #f8fafc;
+        --text-primary: #1e293b;
+        --text-secondary: #475569;
+        --text-muted: #64748b;
+        --border-light: #e2e8f0;
+        --border-focus: #94a3b8;
+        --accent-navy: #0f172a;
+        --accent-blue: #2563eb;
+        --accent-blue-light: #3b82f6;
+        --accent-gray: #334155;
+        --gray-50: #f9fafb;
+        --gray-100: #f1f5f9;
+        --gray-200: #e2e8f0;
+        --gray-300: #cbd5e1;
+        --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.02);
+        --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.05),
+          0 1px 2px -1px rgb(0 0 0 / 0.05);
+        --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05),
+          0 2px 4px -2px rgb(0 0 0 / 0.05);
+        --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.05),
+          0 4px 6px -4px rgb(0 0 0 / 0.05);
+        --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+        --font-mono: "Roboto Mono", monospace;
+      }
+      body {
+        background: var(--bg-light);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        line-height: 1.5;
+        scroll-behavior: smooth;
+        min-height: 100vh;
+        overflow-x: hidden;
+        width: 100%;
+        max-width: 100vw;
+      }
+      .glass-card {
+        background: var(--bg-white);
+        backdrop-filter: none;
+        border: 1px solid var(--border-light);
+        border-radius: 16px;
+        box-shadow: var(--shadow-sm);
+        transition: all 0.2s ease;
+      }
+      .glass-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--accent-blue-light);
+      }
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.8rem 5%;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border-light);
+        box-shadow: var(--shadow-xs);
+        width: 100%;
+      }
+      .nav-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo-square {
+        width: 40px;
+        height: 40px;
+        background: var(--accent-navy);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1.6rem;
+        color: white;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .brand-name {
+        font-weight: 600;
+        font-size: 1.3rem;
+        letter-spacing: -0.3px;
+        color: var(--text-primary);
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .nav-center {
+        display: flex;
+        gap: 2.5rem;
+      }
+      .nav-center a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-weight: 500;
+        position: relative;
+        padding: 0.3rem 0;
+        transition: color 0.2s;
+        cursor: pointer;
+      }
+      .nav-center a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background: var(--accent-blue);
+        transition: width 0.2s;
+      }
+      .nav-center a:hover {
+        color: var(--accent-blue);
+      }
+      .nav-center a:hover::after {
+        width: 100%;
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+      .sign-in {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .sign-in:hover {
+        color: var(--accent-blue);
+      }
+      .glow-btn {
+        background: transparent;
+        border: 1px solid var(--accent-gray);
+        color: var(--text-primary);
+        padding: 0.5rem 1.6rem;
+        border-radius: 30px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        white-space: nowrap;
+      }
+      .glow-btn:hover {
+        background: var(--accent-navy);
+        border-color: var(--accent-navy);
+        color: white;
+      }
+      .hamburger {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--text-primary);
+        font-size: 2rem;
+        cursor: pointer;
+      }
+      .mobile-menu {
+        display: none;
+        flex-direction: column;
+        background: white;
+        padding: 1.5rem;
+        gap: 1.2rem;
+        border-bottom: 1px solid var(--border-light);
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        z-index: 99;
+        box-shadow: var(--shadow-md);
+      }
+      .mobile-menu a,
+      .mobile-menu .glow-btn {
+        width: fit-content;
+      }
+      #home-content {
+        transition: opacity 0.3s;
+        width: 100%;
+        overflow-x: hidden;
+      }
+      .hero {
+        text-align: center;
+        padding: 5rem 5% 4rem;
+      }
+      .badge {
+        display: inline-block;
+        background: var(--gray-100);
+        border: 1px solid var(--border-light);
+        border-radius: 100px;
+        padding: 0.4rem 1.2rem;
+        font-weight: 500;
+        margin-bottom: 2rem;
+        color: var(--accent-blue);
+        font-size: 0.9rem;
+      }
+      h1 {
+        font-size: clamp(2.2rem, 6vw, 4rem);
+        font-weight: 700;
+        line-height: 1.2;
+        max-width: 900px;
+        margin: 0 auto 1.2rem;
+        color: var(--text-primary);
+        word-break: break-word;
+      }
+      .gradient-highlight {
+        color: var(--accent-blue);
+      }
+      .hero-sub {
+        font-size: 1.2rem;
+        color: var(--text-muted);
+        max-width: 650px;
+        margin: 0 auto 2.5rem;
+        padding: 0 1rem;
+      }
+      .hero-buttons {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .primary-btn {
+        background: var(--accent-navy);
+        color: white;
+        border: none;
+        padding: 0.8rem 2.5rem;
+        border-radius: 40px;
+        font-weight: 600;
+        font-size: 1rem;
+        box-shadow: var(--shadow-sm);
+        transition: all 0.2s;
+        cursor: pointer;
+      }
+      .primary-btn:hover {
+        background: var(--accent-blue);
+        transform: scale(1.02);
+        box-shadow: var(--shadow-md);
+      }
+      .secondary-btn {
+        background: white;
+        border: 1px solid var(--border-light);
+        padding: 0.8rem 2.5rem;
+        border-radius: 40px;
+        font-weight: 600;
+        color: var(--text-primary);
+        cursor: pointer;
+        transition: 0.2s;
+        box-shadow: var(--shadow-xs);
+      }
+      .secondary-btn:hover {
+        background: var(--gray-50);
+        border-color: var(--accent-gray);
+      }
+      .stats-row {
+        display: flex;
+        justify-content: center;
+        gap: 3rem;
+        margin-top: 3.5rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        flex-wrap: wrap;
+      }
+      .stats-row span {
+        font-weight: 700;
+        color: var(--text-primary);
+        font-size: 1.5rem;
+        display: block;
+      }
+      .section {
+        padding: 5rem 5%;
+        width: 100%;
+      }
+      .section-title {
+        text-align: center;
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 0.8rem;
+        color: var(--text-primary);
+        word-break: break-word;
+      }
+      .section-sub {
+        text-align: center;
+        color: var(--text-muted);
+        max-width: 680px;
+        margin: 0 auto 3.5rem;
+        padding: 0 1rem;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+      }
+      .feature-card {
+        padding: 2rem 1.5rem;
+        border-radius: 16px;
+        text-align: center;
+        background: var(--bg-white);
+        border: 1px solid var(--border-light);
+        transition: all 0.2s;
+        height: 100%;
+      }
+      .feature-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-md);
+      }
+      .icon-circle {
+        width: 70px;
+        height: 70px;
+        background: var(--gray-100);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        border: 1px solid var(--border-light);
+        color: var(--accent-navy);
+        font-size: 2rem;
+        transition: all 0.2s;
+      }
+      .feature-card:hover .icon-circle {
+        background: var(--accent-navy);
+        color: white;
+        border-color: var(--accent-navy);
+        transform: scale(1.05);
+      }
+      .feature-card h3 {
+        margin-bottom: 0.8rem;
+        color: var(--text-primary);
+        font-size: 1.3rem;
+      }
+      .feature-card p {
+        color: var(--text-muted);
+        line-height: 1.6;
+        font-size: 0.95rem;
+      }
+      .project-card {
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--bg-white);
+        border: 1px solid var(--border-light);
+        transition: all 0.2s ease;
+        cursor: pointer;
+        height: 100%;
+      }
+      .project-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--accent-blue);
+      }
+      .card-img {
+        height: 180px;
+        background: var(--gray-100);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3.5rem;
+        color: var(--accent-navy);
+        border-bottom: 1px solid var(--border-light);
+      }
+      .project-card:hover .card-img {
+        color: var(--accent-blue);
+      }
+      .card-content {
+        padding: 1.5rem 1.5rem 1.8rem;
+      }
+      .difficulty {
+        display: inline-block;
+        padding: 0.2rem 1rem;
+        border-radius: 40px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+      .beginner {
+        background: #dcfce7;
+        color: #166534;
+        border-left: 3px solid #22c55e;
+      }
+      .intermediate {
+        background: #fef9c3;
+        color: #854d0e;
+        border-left: 3px solid #eab308;
+      }
+      .advanced {
+        background: #fee2e2;
+        color: #991b1b;
+        border-left: 3px solid #ef4444;
+      }
+      .project-card h4 {
+        font-size: 1.4rem;
+        margin-bottom: 0.5rem;
+        color: var(--text-primary);
+      }
+      .project-card p {
+        color: var(--text-muted);
+        margin-bottom: 1rem;
+      }
+      .btn-outline {
+        background: transparent;
+        border: 1px solid var(--border-light);
+        color: var(--text-primary);
+        padding: 0.6rem 2.2rem;
+        border-radius: 40px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: 0.2s;
+        margin: 2.5rem auto 0;
+        display: block;
+        width: fit-content;
+      }
+      .btn-outline:hover {
+        border-color: var(--accent-navy);
+        background: var(--gray-50);
+        color: var(--accent-navy);
+      }
+      .cta-container {
+        background: white;
+        border-radius: 24px;
+        padding: 4rem 2rem;
+        text-align: center;
+        box-shadow: var(--shadow-lg);
+        border: 1px solid var(--border-light);
+        max-width: 1000px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        padding: 2.5rem 5%;
+        border-top: 1px solid var(--border-light);
+        background: white;
+        gap: 1.5rem;
+        width: 100%;
+      }
+      .footer-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .footer-links {
+        display: flex;
+        gap: 2rem;
+        flex-wrap: wrap;
+      }
+      .footer-links a {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s;
+        position: relative;
+        cursor: pointer;
+      }
+      .footer-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: var(--accent-blue);
+        transition: width 0.2s;
+      }
+      .footer-links a:hover {
+        color: var(--accent-blue);
+      }
+      .footer-links a:hover::after {
+        width: 100%;
+      }
+      .fade-up {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+      .fade-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      #ide-container {
+        display: none;
+        flex-direction: column;
+        height: calc(100vh - 80px);
+        padding: 1rem 1%;
+        overflow: hidden;
+        width: 100%;
+        max-width: 100%;
+      }
+      .hardware-bar {
+        display: flex;
+        gap: 0.8rem;
+        margin-bottom: 0.5rem;
+        align-items: center;
+        flex-wrap: wrap;
+        background: white;
+        padding: 0.4rem 1rem;
+        border-radius: 40px;
+        border: 1px solid var(--border-light);
+        box-shadow: var(--shadow-sm);
+        flex-shrink: 0;
+        width: 100%;
+      }
+      .hardware-bar select,
+      .hardware-bar button {
+        background: white;
+        border: 1px solid var(--border-light);
+        color: var(--text-primary);
+        padding: 0.3rem 0.8rem;
+        border-radius: 30px;
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+      .hardware-bar select option {
+        background: white;
+        color: var(--text-primary);
+      }
+      .hardware-bar button {
+        background: var(--accent-navy);
+        border-color: var(--accent-navy);
+        color: white;
+        font-weight: 600;
+      }
+      .hardware-bar button:hover {
+        background: var(--accent-blue);
+      }
+      .ide-toolbar {
+        display: flex;
+        gap: 0.8rem;
+        margin-bottom: 0.5rem;
+        align-items: center;
+        flex-wrap: wrap;
+        flex-shrink: 0;
+        width: 100%;
+      }
+      .ide-toolbar button {
+        background: white;
+        border: 1px solid var(--border-light);
+        color: var(--text-primary);
+        padding: 0.4rem 1rem;
+        border-radius: 30px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 0.85rem;
+      }
+      .ide-toolbar button:hover {
+        background: var(--gray-50);
+        border-color: var(--accent-gray);
+      }
+      .ide-toolbar .back-home {
+        background: var(--gray-200);
+        border-color: var(--gray-300);
+        color: var(--text-primary);
+        margin-left: auto;
+      }
+      .ide-toolbar .back-home:hover {
+        background: var(--gray-300);
+      }
+      #fileInput {
+        display: none;
+      }
+      .ide-row {
+        display: flex;
+        flex-direction: row;
+        gap: 1rem;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+        width: 100%;
+      }
+      .explorer-panel {
+        width: 180px;
+        background: white;
+        border: 1px solid var(--border-light);
+        border-radius: 12px;
+        padding: 0.6rem;
+        overflow-y: auto;
+        font-size: 0.8rem;
+        box-shadow: var(--shadow-sm);
+        flex-shrink: 0;
+      }
+      .explorer-panel h3 {
+        margin-bottom: 0.5rem;
+        color: var(--accent-navy);
+        font-size: 0.9rem;
+        border-bottom: 1px solid var(--border-light);
+        padding-bottom: 0.3rem;
+      }
+      .file-tree {
+        list-style: none;
+      }
+      .file-tree li {
+        margin: 0.1rem 0;
+        cursor: pointer;
+        padding: 0.1rem 0.2rem;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+      .file-tree li:hover {
+        background: var(--gray-100);
+      }
+      .file-tree .folder {
+        color: var(--accent-blue);
+      }
+      .file-tree .file {
+        color: var(--text-secondary);
+      }
+      .file-tree .icon {
+        width: 16px;
+        text-align: center;
+        flex-shrink: 0;
+      }
+      .file-tree .children {
+        padding-left: 1rem;
+      }
+      .editor-column {
+        flex: 2;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        min-width: 0;
+        min-height: 0;
+        overflow: hidden;
+      }
+      .code-editor {
+        flex: 2;
+        min-height: 0;
+        border: 1px solid var(--border-light);
+        border-radius: 12px;
+        overflow: hidden;
+        background: #1e1e2f;
+      }
+      .CodeMirror {
+        height: 100%;
+        font-size: 0.85rem;
+        background: #1e1e2f;
+      }
+      .serial-monitor {
+        flex: 1;
+        min-height: 0;
+        background: white;
+        border: 1px solid var(--border-light);
+        border-radius: 12px;
+        padding: 0.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+      .serial-header {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        flex-shrink: 0;
+      }
+      .serial-output {
+        flex: 1;
+        overflow-y: auto;
+        background: var(--gray-50);
+        border-radius: 6px;
+        padding: 0.4rem;
+        font-size: 0.75rem;
+        border: 1px solid var(--border-light);
+        font-family: var(--font-mono);
+        min-height: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .status-bar {
+        display: flex;
+        gap: 1rem;
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        flex-shrink: 0;
+        flex-wrap: wrap;
+      }
+      .ai-panel {
+        width: 300px;
+        background: white;
+        border: 1px solid var(--border-light);
+        border-radius: 20px;
+        padding: 1.2rem 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        box-shadow: var(--shadow-md);
+        flex-shrink: 0;
+        overflow-y: auto;
+      }
+      .ai-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-bottom: 1px solid var(--border-light);
+        padding-bottom: 0.6rem;
+        flex-shrink: 0;
+      }
+      .ai-avatar {
+        font-size: 2.2rem;
+        line-height: 1;
+      }
+      .ai-title {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+      .ai-suggestions {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-bottom: 0.5rem;
+        flex-shrink: 0;
+      }
+      .ai-suggestions span {
+        background: var(--gray-100);
+        border: 1px solid var(--border-light);
+        border-radius: 40px;
+        padding: 0.3rem 1rem;
+        font-size: 0.8rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        color: var(--text-secondary);
+        white-space: nowrap;
+      }
+      .ai-suggestions span:hover {
+        background: var(--accent-navy);
+        color: white;
+        border-color: var(--accent-navy);
+      }
+      .ai-input {
+        width: 100%;
+        background: var(--gray-50);
+        border: 1px solid var(--border-light);
+        border-radius: 16px;
+        padding: 0.7rem 1rem;
+        color: var(--text-primary);
+        font-size: 0.9rem;
+        resize: vertical;
+        min-height: 70px;
+        font-family: var(--font-sans);
+        flex-shrink: 0;
+      }
+      .ai-input:focus {
+        outline: none;
+        border-color: var(--accent-blue);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      }
+      .ai-generate-btn {
+        background: var(--accent-navy);
+        border: none;
+        padding: 0.7rem;
+        border-radius: 40px;
+        font-weight: 600;
+        color: white;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: all 0.2s;
+        box-shadow: var(--shadow-sm);
+        flex-shrink: 0;
+      }
+      .ai-generate-btn:hover {
+        background: var(--accent-blue);
+      }
+      .ai-generate-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .ai-response {
+        background: var(--gray-50);
+        border-radius: 12px;
+        padding: 1rem;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        border: 1px solid var(--border-light);
+        color: var(--text-primary);
+        white-space: pre-wrap;
+        line-height: 1.5;
+        overflow-y: auto;
+        flex: 1;
+        min-height: 0;
+        word-break: break-word;
+      }
+      .page-container {
+        display: none;
+        padding: 2rem 5%;
+        max-width: 1200px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .page-header {
+        margin-bottom: 2rem;
+        text-align: center;
+      }
+      .page-header h2 {
+        font-size: 2.5rem;
+        color: var(--accent-navy);
+        margin-bottom: 0.5rem;
+        word-break: break-word;
+      }
+      .page-header p {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+      }
+      .project-detail,
+      .template-detail,
+      .doc-detail {
+        background: white;
+        border-radius: 16px;
+        border: 1px solid var(--border-light);
+        padding: 2rem;
+        margin-top: 2rem;
+        width: 100%;
+        overflow-x: auto;
+      }
+      .project-detail h3,
+      .template-detail h3,
+      .doc-detail h3 {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+        word-break: break-word;
+      }
+      .project-meta {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .code-files {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+      }
+      .code-file-tab {
+        background: var(--gray-100);
+        border: 1px solid var(--border-light);
+        border-radius: 30px;
+        padding: 0.4rem 1.2rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        white-space: nowrap;
+      }
+      .code-file-tab.active {
+        background: var(--accent-navy);
+        color: white;
+        border-color: var(--accent-navy);
+      }
+      .code-display {
+        background: #1e1e2f;
+        border-radius: 12px;
+        padding: 1rem;
+        color: #f8f8f2;
+        font-family: var(--font-mono);
+        font-size: 0.9rem;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        word-break: break-word;
+        margin-bottom: 2rem;
+      }
+      .steps-list {
+        list-style: none;
+        padding: 0;
+      }
+      .step-item {
+        background: var(--gray-50);
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        border-left: 4px solid var(--accent-blue);
+      }
+      .step-item h4 {
+        margin-bottom: 0.5rem;
+        color: var(--accent-navy);
+        word-break: break-word;
+      }
+      .step-item p {
+        color: var(--text-secondary);
+        word-break: break-word;
+      }
+      .back-btn {
+        background: transparent;
+        border: 1px solid var(--border-light);
+        color: var(--text-primary);
+        padding: 0.6rem 1.5rem;
+        border-radius: 30px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: 0.2s;
+        margin-bottom: 1rem;
+        display: inline-block;
+      }
+      .back-btn:hover {
+        background: var(--gray-100);
+        border-color: var(--accent-gray);
+      }
+      .auth-form {
+        max-width: 400px;
+        margin: 2rem auto;
+        background: white;
+        border-radius: 16px;
+        padding: 2rem;
+        border: 1px solid var(--border-light);
+        width: 100%;
+      }
+      .auth-form h3 {
+        margin-bottom: 1.5rem;
+        text-align: center;
+      }
+      .form-group {
+        margin-bottom: 1rem;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 0.3rem;
+        font-weight: 500;
+      }
+      .form-group input {
+        width: 100%;
+        padding: 0.7rem;
+        border: 1px solid var(--border-light);
+        border-radius: 8px;
+        font-family: var(--font-sans);
+      }
+      .auth-btn {
+        width: 100%;
+        background: var(--accent-navy);
+        color: white;
+        border: none;
+        padding: 0.8rem;
+        border-radius: 40px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .auth-btn:hover {
+        background: var(--accent-blue);
+      }
+      .auth-toggle {
+        text-align: center;
+        margin-top: 1rem;
+        color: var(--accent-blue);
+        cursor: pointer;
+      }
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .user-email {
+        font-weight: 500;
+        color: var(--accent-navy);
+      }
+      .sign-out-btn {
+        background: transparent;
+        border: 1px solid var(--border-light);
+        color: var(--text-primary);
+        padding: 0.3rem 1rem;
+        border-radius: 30px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .sign-out-btn:hover {
+        background: var(--gray-100);
+      }
+      .typing-indicator {
+        color: var(--accent-blue);
+        animation: blink 1s infinite;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.3;
+        }
+      }
+      .progress-bar {
+        width: 100%;
+        height: 4px;
+        background: var(--gray-200);
+        border-radius: 2px;
+        margin: 8px 0;
+        overflow: hidden;
+        display: none;
+      }
+      .progress-bar .fill {
+        height: 100%;
+        background: var(--accent-blue);
+        width: 0%;
+        transition: width 0.3s;
+      }
+
+      /* ---------- MOBILE RESPONSIVENESS (enhanced) ---------- */
+      @media screen and (max-width: 1024px) {
+        .grid-3 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media screen and (max-width: 800px) {
+        .nav-center,
+        .nav-right {
+          display: none;
+        }
+        .hamburger {
+          display: block;
+        }
+        .mobile-menu.active {
+          display: flex;
+        }
+        .stats-row {
+          flex-direction: column;
+          gap: 1rem;
+          align-items: center;
+        }
+        .ide-row {
+          flex-direction: column;
+        }
+        .explorer-panel {
+          width: 100%;
+          max-height: 150px;
+          overflow-y: auto;
+        }
+        .ai-panel {
+          width: 100%;
+          max-height: 300px;
+        }
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
+        .section-title {
+          font-size: 1.8rem;
+        }
+        .hero h1 {
+          font-size: 2rem;
+        }
+        .hero-buttons {
+          flex-direction: column;
+          align-items: center;
+        }
+        .hero-buttons button {
+          width: 100%;
+          max-width: 300px;
+        }
+        .footer-links {
+          justify-content: center;
+        }
+        .code-file-tab {
+          font-size: 0.75rem;
+          padding: 0.3rem 0.8rem;
+        }
+      }
+      @media screen and (max-width: 600px) {
+        .hardware-bar {
+          font-size: 0.7rem;
+          padding: 0.3rem;
+        }
+        .hardware-bar select,
+        .hardware-bar button {
+          font-size: 0.7rem;
+          padding: 0.2rem 0.4rem;
+        }
+        .ide-toolbar button {
+          font-size: 0.7rem;
+          padding: 0.3rem 0.6rem;
+        }
+        .serial-header {
+          font-size: 0.7rem;
+        }
+        .status-bar {
+          font-size: 0.6rem;
+        }
+        .ai-suggestions span {
+          white-space: normal;
+          word-break: break-word;
+        }
+        .ai-title {
+          font-size: 1.1rem;
+        }
+      }
+      @media screen and (max-width: 400px) {
+        .brand-name {
+          font-size: 1rem;
+        }
+        .logo-square {
+          width: 32px;
+          height: 32px;
+          font-size: 1.2rem;
+        }
+        .glow-btn {
+          padding: 0.4rem 1rem;
+          font-size: 0.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-left">
+        <div class="logo-square" id="logoHome">P</div>
+        <span class="brand-name" id="brandHome">POV PROJECTS</span>
+      </div>
+      <div class="nav-center" id="navCenter">
+        <a data-page="features">Features</a>
+        <a data-page="projects">Projects</a>
+        <a data-page="templates">Templates</a>
+        <a data-page="docs">Docs</a>
+      </div>
+      <div class="nav-right" id="navRight">
+        <a class="sign-in" id="signInLink" data-page="signin">Sign In</a>
+        <button class="glow-btn ide-trigger">Open Editor</button>
+      </div>
+      <button class="hamburger" id="hamburgerBtn">☰</button>
+    </nav>
+    <!-- mobile menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a data-page="features">Features</a>
+      <a data-page="projects">Projects</a>
+      <a data-page="templates">Templates</a>
+      <a data-page="docs">Docs</a>
+      <a class="sign-in" data-page="signin">Sign In</a>
+      <button class="glow-btn ide-trigger" style="width: 100%">
+        Open Editor
+      </button>
+    </div>
+
+    <!-- HOME PAGE -->
+    <div id="home-content">
+      <section class="hero fade-up">
+        <span class="badge"
+          ><i class="fas fa-bolt" style="margin-right: 6px"></i> AI-Powered
+          Arduino IDE for POV Projects</span
+        >
+        <h1>
+          Build Amazing
+          <span class="gradient-highlight">DIY Projects</span> with AI
+          Assistance
+        </h1>
+        <p class="hero-sub">
+          The ultimate development environment for persistence of vision
+          projects. Write code, generate patterns, and bring your LED displays
+          to life with intelligent AI assistance.
+        </p>
+        <div class="hero-buttons">
+          <button class="primary-btn ide-trigger">Start Building</button>
+          <button class="secondary-btn" data-page="templates">
+            Browse Templates
+          </button>
+        </div>
+        <div class="stats-row">
+          <div><span>2,500+</span> Makers</div>
+          <div><span>50+</span> Templates</div>
+          <div><span>Open Source</span></div>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <h2 class="section-title fade-up">
+          Everything You Need to Build POV Projects
+        </h2>
+        <p class="section-sub fade-up">
+          Professional tools and AI assistance combined in one powerful IDE
+        </p>
+        <div class="grid-3" id="featuresGrid"></div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title fade-up">Inspiring POV Projects</h2>
+        <p class="section-sub fade-up">
+          Get inspired by projects built with POV PROJECTS
+        </p>
+        <div class="grid-3" id="projectsGrid"></div>
+        <button class="btn-outline fade-up" data-page="projects">
+          View All Projects →
+        </button>
+      </section>
+
+      <section class="section" style="padding-top: 0">
+        <div class="cta-container fade-up">
+          <h2>Ready to Create Your First POV Display?</h2>
+          <p>
+            Jump into our editor with AI assistance and start building amazing
+            persistence of vision projects today.
+          </p>
+          <button class="primary-btn ide-trigger">Launch Editor</button>
+        </div>
+      </section>
+
+      <footer>
+        <div class="footer-left">
+          <div
+            class="logo-square"
+            style="width: 36px; height: 36px; font-size: 1.4rem"
+          >
+            P
+          </div>
+          <span style="font-weight: 600">POV PROJECTS</span>
+        </div>
+        <div class="footer-links">
+          <a data-page="docs">Documentation</a>
+          <a data-page="templates">Templates</a>
+          <a href="#">GitHub</a>
+          <a href="#">Discord</a>
+        </div>
+        <div style="color: var(--text-muted)">
+          © 2025 POV PROJECTS. All rights reserved.
+        </div>
+      </footer>
+    </div>
+
+    <!-- IDE CONTAINER -->
+    <div id="ide-container">
+      <div class="hardware-bar">
+        <select id="boardSelect">
+          <option>Arduino Uno</option>
+          <option>Arduino Mega</option>
+          <option>Arduino Nano</option>
+          <option>ESP32 Dev Module</option>
+          <option>Raspberry Pi Pico</option>
+          <option>Teensy 4.0</option>
+        </select>
+        <select id="portSelect">
+          <option>COM1</option>
+          <option>COM2</option>
+          <option>COM3</option>
+          <option>COM4</option>
+          <option>COM5</option>
+          <option>COM6</option>
+          <option>COM7</option>
+          <option>COM8</option>
+          <option>COM9</option>
+          <option>COM10</option>
+        </select>
+        <select id="baudSelect">
+          <option>9600</option>
+          <option>19200</option>
+          <option>38400</option>
+          <option>57600</option>
+          <option>115200</option>
+        </select>
+        <button id="refreshPorts">
+          <i class="fas fa-sync-alt"></i> Refresh
+        </button>
+      </div>
+      <div class="ide-toolbar">
+        <button id="openFileBtn">
+          <i class="fas fa-folder-open"></i> Open File
+        </button>
+        <button id="verifyBtn">
+          <i class="fas fa-check-circle"></i> Verify
+        </button>
+        <button id="uploadBtn"><i class="fas fa-upload"></i> Upload</button>
+        <button id="newBtn"><i class="fas fa-file"></i> New</button>
+        <button id="saveBtn"><i class="fas fa-save"></i> Save</button>
+        <button class="back-home" id="backHomeBtn">
+          <i class="fas fa-arrow-left"></i> Back
+        </button>
+      </div>
+      <input type="file" id="fileInput" />
+      <div class="ide-row">
+        <div class="explorer-panel">
+          <h3><i class="fas fa-folder-open"></i> EXPLORER</h3>
+          <ul class="file-tree" id="fileTree">
+            <li class="folder" data-path="POV_Display">
+              <i class="fas fa-folder icon"></i> POV_Display
+              <ul class="children">
+                <li class="folder" data-path="src">
+                  <i class="fas fa-folder icon"></i> src
+                </li>
+                <li class="file" data-path="mainline">
+                  <i class="fas fa-file-code icon"></i> mainline
+                </li>
+                <li class="file" data-path="config.h">
+                  <i class="fas fa-file-code icon"></i> config.h
+                </li>
+                <li class="file" data-path="patterns.h">
+                  <i class="fas fa-file-code icon"></i> patterns.h
+                </li>
+                <li class="folder" data-path="lib">
+                  <i class="fas fa-folder icon"></i> lib
+                </li>
+                <li class="folder" data-path="POV_Display">
+                  <i class="fas fa-folder icon"></i> POV_Display
+                </li>
+                <li class="file" data-path="POV_Display.h">
+                  <i class="fas fa-file-code icon"></i> POV_Display.h
+                </li>
+                <li class="file" data-path="POV_Display.cpp">
+                  <i class="fas fa-file-code icon"></i> POV_Display.cpp
+                </li>
+                <li class="file" data-path="platformio.ini">
+                  <i class="fas fa-file-code icon"></i> platformio.ini
+                </li>
+                <li class="file" data-path="README.md">
+                  <i class="fas fa-file-alt icon"></i> README.md
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <div class="editor-column">
+          <div class="code-editor"><textarea id="codeEditor"></textarea></div>
+          <div class="serial-monitor">
+            <div class="serial-header">
+              <span><i class="fas fa-terminal"></i> Serial Monitor</span
+              ><span id="portDisplay">Arduino Uno COM3</span>
+            </div>
+            <div class="serial-output" id="serialOutput">
+              No output yet. Click Verify or Upload.
+            </div>
+            <div class="progress-bar" id="uploadProgress">
+              <div class="fill" id="progressFill"></div>
+            </div>
+            <div class="status-bar">
+              <span id="boardStatus">✅ Uno on COM3</span
+              ><span id="baudStatus">⚡ 9600</span>
+            </div>
+          </div>
+        </div>
+        <div class="ai-panel">
+          <div class="ai-header">
+            <div class="ai-avatar">🧠</div>
+            <span class="ai-title">Putter AI</span>
+          </div>
+          <div class="ai-suggestions">
+            <span data-prompt="Generate a POV heart pattern"
+              >POV heart pattern</span
+            >
+            <span data-prompt="Show ESP32 setup with WiFi">ESP32 setup</span>
+          </div>
+          <textarea
+            id="aiUserInput"
+            class="ai-input"
+            placeholder="Ask Putter AI about POV, Arduino, or code..."
+          ></textarea>
+          <button class="ai-generate-btn" id="aiGenerateBtn">
+            <i class="fas fa-magic"></i> Generate
+          </button>
+          <div id="aiResponse" class="ai-response">
+            // Your Putter AI response will appear here
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DYNAMIC PAGE CONTAINERS -->
+    <div id="features-page" class="page-container">
+      <div class="page-header">
+        <h2>Features</h2>
+        <p>Everything you need to build amazing POV projects</p>
+      </div>
+      <div class="grid-3" id="featuresFullGrid"></div>
+    </div>
+    <div id="projects-page" class="page-container">
+      <div class="page-header">
+        <h2>Sample Projects</h2>
+        <p>Browse step‑by‑step project guides with code</p>
+      </div>
+      <div class="grid-3" id="projectsFullGrid"></div>
+    </div>
+    <div id="project-detail-page" class="page-container" style="display: none">
+      <button class="back-btn" id="backToProjects">
+        <i class="fas fa-arrow-left"></i> Back to Projects
+      </button>
+      <div id="projectDetailContainer" class="project-detail"></div>
+    </div>
+    <div id="templates-page" class="page-container">
+      <div class="page-header">
+        <h2>Templates</h2>
+        <p>Ready‑to‑use templates with detailed steps</p>
+      </div>
+      <div class="grid-3" id="templatesFullGrid"></div>
+    </div>
+    <div id="template-detail-page" class="page-container" style="display: none">
+      <button class="back-btn" id="backToTemplates">
+        <i class="fas fa-arrow-left"></i> Back to Templates
+      </button>
+      <div id="templateDetailContainer" class="template-detail"></div>
+    </div>
+    <div id="docs-page" class="page-container">
+      <div class="page-header">
+        <h2>Documentation</h2>
+        <p>Guides, theory, and hardware setup</p>
+      </div>
+      <div class="grid-3" id="docsFullGrid"></div>
+    </div>
+    <div id="doc-detail-page" class="page-container" style="display: none">
+      <button class="back-btn" id="backToDocs">
+        <i class="fas fa-arrow-left"></i> Back to Docs
+      </button>
+      <div id="docDetailContainer" class="doc-detail"></div>
+    </div>
+    <div id="signin-page" class="page-container">
+      <div class="page-header">
+        <h2>Sign In / Sign Up</h2>
+        <p>Access your projects and preferences</p>
+      </div>
+      <div class="auth-form" id="authForm">
+        <h3 id="authTitle">Sign In</h3>
+        <div class="form-group">
+          <label>Email</label
+          ><input type="email" id="authEmail" placeholder="your@email.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label
+          ><input type="password" id="authPassword" placeholder="••••••••" />
+        </div>
+        <button class="auth-btn" id="authAction">Sign In</button>
+        <div class="auth-toggle" id="authToggle">
+          Don't have an account? Sign Up
+        </div>
+      </div>
+      <div
+        id="userInfo"
+        class="user-info"
+        style="display: none; justify-content: center; margin-top: 2rem"
+      >
+        <span class="user-email" id="userEmail"></span
+        ><button class="sign-out-btn" id="signOutBtn">Sign Out</button>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        // ==================== ENHANCED FEATURES DATA ====================
+        const featuresData = [
+          {
+            title: "Professional Code Editor",
+            description:
+              "Syntax highlighting with theme support, auto-completion, bracket matching, and real-time error checking. Built for Arduino, ESP32, and other microcontrollers. Includes multi-cursor editing and code folding.",
+            icon: "fa-code",
+          },
+          {
+            title: "AI-Powered Assistance",
+            description:
+              "Generate POV patterns, animations, and boilerplate code from plain English descriptions using Putter AI. Understands context and suggests optimizations.",
+            icon: "fa-robot",
+          },
+          {
+            title: "Multi-Board Support",
+            description:
+              "Seamlessly switch between Arduino Uno, Mega, Nano, ESP32, Raspberry Pi Pico, Teensy, and custom POV boards. Pre-configured board definitions.",
+            icon: "fa-microchip",
+          },
+          {
+            title: "POV Pattern Library",
+            description:
+              "Dozens of ready-to-use LED patterns and animations for common POV setups. Includes hearts, text scrolling, images, and custom designs. Import bitmaps and convert to patterns.",
+            icon: "fa-palette",
+          },
+          {
+            title: "Real-Time Preview",
+            description:
+              "Simulate your POV display in the browser before uploading. Adjust timing, rotation speed, and LED layout to perfect your design.",
+            icon: "fa-eye",
+          },
+          {
+            title: "Project Management",
+            description:
+              "Organize sketches, images, and assets in one workspace. Version history, cloud backup, and easy sharing with the community.",
+            icon: "fa-project-diagram",
+          },
+          {
+            title: "Serial Monitor & Plotter",
+            description:
+              "Built-in serial monitor with baud rate selection, timestamping, and data plotting for debugging sensor readings. Supports CSV export and real-time graphs.",
+            icon: "fa-chart-line",
+          },
+          {
+            title: "Hardware Debugger",
+            description:
+              "Integrated debugger for supported boards, with breakpoints, variable watch, and step-through execution. No external debugger required.",
+            icon: "fa-bug",
+          },
+          {
+            title: "Community Templates",
+            description:
+              "Access hundreds of community-contributed POV templates, from simple wands to complex globes. Rate, comment, and submit your own.",
+            icon: "fa-users",
+          },
+          {
+            title: "Offline Mode",
+            description:
+              "Work without internet; all core features available locally. Sync when online. Your projects are always accessible.",
+            icon: "fa-cloud",
+          },
+        ];
+
+        const projectsData = [
+          {
+            id: 1,
+            title: "LED Fan Display",
+            description:
+              "Create a POV display on a fan blade with 36 RGB LEDs.",
+            difficulty: "intermediate",
+            imageIcon: "fa-fan",
+            files: [
+              {
+                filename: "fan_pov.ino",
+                language: "cpp",
+                content: `// LED Fan POV code\n#include <FastLED.h>\n#define NUM_LEDS 36\n#define DATA_PIN 6\nCRGB leds[NUM_LEDS];\nvoid setup() { FastLED.addLeds<WS2812B, DATA_PIN, GRB>(leds, NUM_LEDS); }\nvoid loop() { /* pattern based on hall sensor */ }`,
+              },
+              {
+                filename: "config.h",
+                language: "cpp",
+                content: `#define HALL_SENSOR_PIN 2\n#define PATTERN_DELAY 800`,
+              },
+            ],
+            steps: [
+              {
+                title: "Gather Components",
+                description:
+                  "Brushless fan, 36 WS2812B LEDs, Arduino Nano, hall sensor.",
+              },
+              {
+                title: "Assemble Circuit",
+                description:
+                  "Solder LEDs along blade, connect data to D6, hall to D2.",
+              },
+              {
+                title: "Upload Code",
+                description: "Use the provided code, select board and upload.",
+              },
+            ],
+          },
+          {
+            id: 2,
+            title: "Bicycle Wheel POV",
+            description:
+              "Display images on a spinning bicycle wheel using 16 LEDs.",
+            difficulty: "beginner",
+            imageIcon: "fa-bicycle",
+            files: [
+              {
+                filename: "wheel_pov.ino",
+                language: "cpp",
+                content: `// Bicycle Wheel POV\nconst int ledPins[] = {2,3,4,5,6,7,8,9,10,11,12,13,A0,A1,A2,A3};\nconst int hallPin = A4;\nconst byte image[][16] = {{0xFF,0x81,0xBD,0xA5,0xBD,0x81,0xFF,0x00}};`,
+              },
+            ],
+            steps: [
+              {
+                title: "Attach LEDs",
+                description: "Mount LEDs evenly around spokes.",
+              },
+              {
+                title: "Mount Hall Sensor",
+                description: "Place near magnet on frame.",
+              },
+            ],
+          },
+        ];
+
+        const templatesData = [
+          {
+            id: 101,
+            name: "LED Fan Display",
+            description: "36‑blade RGB fan with animated text",
+            difficulty: "intermediate",
+            imageIcon: "fa-fan",
+            files: [
+              {
+                filename: "fan_pov.ino",
+                language: "cpp",
+                content: `// LED Fan POV code\n#include <FastLED.h>\n#define NUM_LEDS 36\n#define DATA_PIN 6\nCRGB leds[NUM_LEDS];\nvoid setup() { FastLED.addLeds<WS2812B, DATA_PIN, GRB>(leds, NUM_LEDS); }\nvoid loop() { /* pattern based on hall sensor */ }`,
+              },
+              {
+                filename: "config.h",
+                language: "cpp",
+                content: `#define HALL_SENSOR_PIN 2\n#define PATTERN_DELAY 800`,
+              },
+            ],
+            steps: [
+              {
+                title: "Gather Components",
+                description:
+                  "Brushless fan, 36 WS2812B LEDs, Arduino Nano, hall sensor.",
+              },
+              {
+                title: "Assemble Circuit",
+                description:
+                  "Solder LEDs along blade, connect data to D6, hall to D2.",
+              },
+              {
+                title: "Upload Code",
+                description: "Use the provided code, select board and upload.",
+              },
+            ],
+          },
+          {
+            id: 102,
+            name: "Bicycle Wheel POV",
+            description: "16‑LED display on spinning wheel",
+            difficulty: "beginner",
+            imageIcon: "fa-bicycle",
+            files: [
+              {
+                filename: "wheel_pov.ino",
+                language: "cpp",
+                content: `// Bicycle Wheel POV\nconst int ledPins[] = {2,3,4,5,6,7,8,9,10,11,12,13,A0,A1,A2,A3};\nconst int hallPin = A4;\nconst byte image[][16] = {{0xFF,0x81,0xBD,0xA5,0xBD,0x81,0xFF,0x00}};`,
+              },
+            ],
+            steps: [
+              {
+                title: "Attach LEDs",
+                description: "Mount LEDs evenly around spokes.",
+              },
+              {
+                title: "Mount Hall Sensor",
+                description: "Place near magnet on frame.",
+              },
+            ],
+          },
+          {
+            id: 103,
+            name: "POV Wand",
+            description: "Hand‑held wand with 8 LEDs",
+            difficulty: "beginner",
+            imageIcon: "fa-magic",
+            files: [
+              {
+                filename: "wand.ino",
+                language: "cpp",
+                content: `// Simple POV Wand\nint leds[] = {2,3,4,5,6,7,8,9};\nvoid setup() { for(int i=0;i<8;i++) pinMode(leds[i], OUTPUT); }`,
+              },
+            ],
+            steps: [{ title: "Build", description: "Attach LEDs to a stick." }],
+          },
+          {
+            id: 104,
+            name: "POV Globe",
+            description: "Spinning globe with LED matrix",
+            difficulty: "advanced",
+            imageIcon: "fa-globe",
+            files: [
+              {
+                filename: "globe.ino",
+                language: "cpp",
+                content: `// POV Globe code\n#include <Adafruit_NeoPixel.h>\n#define PIN 6\n#define NUMPIXELS 64\nAdafruit_NeoPixel pixels(NUMPIXELS, PIN, NEO_GRB + NEO_KHZ800);`,
+              },
+            ],
+            steps: [
+              { title: "Wire", description: "Connect matrix to Arduino." },
+            ],
+          },
+        ];
+
+        const docsData = [
+          {
+            id: 201,
+            title: "Getting Started",
+            icon: "fa-rocket",
+            sections: [
+              {
+                subtitle: "Installation",
+                content:
+                  "Download the IDE from our GitHub or use the web version.",
+              },
+              {
+                subtitle: "First Project",
+                content:
+                  "Open the editor, select your board, and upload the blink sketch.",
+              },
+            ],
+          },
+          {
+            id: 202,
+            title: "Hardware Setup",
+            icon: "fa-microchip",
+            sections: [
+              {
+                subtitle: "Wiring Diagram",
+                content:
+                  "For a basic POV wand, connect 8 LEDs to pins 2-9 via 220Ω resistors.",
+              },
+              {
+                subtitle: "Hall Sensor",
+                content:
+                  "Connect hall sensor to interrupt pin with pull-up resistor.",
+              },
+            ],
+          },
+          {
+            id: 203,
+            title: "POV Theory",
+            icon: "fa-calculator",
+            sections: [
+              {
+                subtitle: "Persistence of Vision",
+                content:
+                  "The human eye retains an image for ~1/25 sec. By rapidly flashing LEDs, we create the illusion of a steady image.",
+              },
+              {
+                subtitle: "Timing Calculation",
+                content:
+                  "Delay = 1/(rpm * number of blades/60). Example: 600 rpm, 8 blades -> 1/(600*8/60)=12.5ms.",
+              },
+            ],
+          },
+          {
+            id: 204,
+            title: "Using AI Assistant",
+            icon: "fa-robot",
+            sections: [
+              {
+                subtitle: "Prompting",
+                content:
+                  "Ask for patterns like '8x8 heart' or 'ESP32 WiFi scan'.",
+              },
+            ],
+          },
+        ];
+
+        // ==================== STATE ====================
+        let currentUser = JSON.parse(localStorage.getItem("povUser")) || null;
+        let currentProject = null,
+          currentTemplate = null,
+          currentDoc = null;
+
+        // ==================== RENDER FUNCTIONS ====================
+        function renderFeatures(containerId) {
+          const container = document.getElementById(containerId);
+          if (!container) return;
+          container.innerHTML = featuresData
+            .map(
+              (f) =>
+                `<div class="feature-card glass-card fade-up"><div class="icon-circle"><i class="fas ${f.icon}"></i></div><h3>${f.title}</h3><p>${f.description}</p></div>`
+            )
+            .join("");
+          observeNewFadeElements();
+        }
+        function renderProjectsGrid(containerId, limit) {
+          const container = document.getElementById(containerId);
+          if (!container) return;
+          const projectsToShow = limit
+            ? projectsData.slice(0, limit)
+            : projectsData;
+          container.innerHTML = projectsToShow
+            .map(
+              (p) =>
+                `<div class="project-card fade-up" data-project-id="${p.id}"><div class="card-img"><i class="fas ${p.imageIcon}"></i></div><div class="card-content"><span class="difficulty ${p.difficulty}">${p.difficulty}</span><h4>${p.title}</h4><p>${p.description}</p></div></div>`
+            )
+            .join("");
+          container.querySelectorAll(".project-card").forEach((card) => {
+            card.addEventListener("click", () => {
+              const id = parseInt(card.dataset.projectId);
+              const project = projectsData.find((p) => p.id === id);
+              if (project) showProjectDetail(project);
+            });
+          });
+          observeNewFadeElements();
+        }
+        function renderTemplatesGrid(containerId) {
+          const container = document.getElementById(containerId);
+          if (!container) return;
+          container.innerHTML = templatesData
+            .map(
+              (t) =>
+                `<div class="project-card fade-up" data-template-id="${t.id}"><div class="card-img"><i class="fas ${t.imageIcon}"></i></div><div class="card-content"><span class="difficulty ${t.difficulty}">${t.difficulty}</span><h4>${t.name}</h4><p>${t.description}</p></div></div>`
+            )
+            .join("");
+          container.querySelectorAll(".project-card").forEach((card) => {
+            card.addEventListener("click", () => {
+              const id = parseInt(card.dataset.templateId);
+              const template = templatesData.find((t) => t.id === id);
+              if (template) showTemplateDetail(template);
+            });
+          });
+          observeNewFadeElements();
+        }
+        function renderDocsGrid(containerId) {
+          const container = document.getElementById(containerId);
+          if (!container) return;
+          container.innerHTML = docsData
+            .map(
+              (d) =>
+                `<div class="project-card fade-up" data-doc-id="${
+                  d.id
+                }"><div class="card-img"><i class="fas ${
+                  d.icon
+                }"></i></div><div class="card-content"><h4>${d.title}</h4><p>${
+                  d.sections[0].subtitle
+                } – ${d.sections[0].content.substring(
+                  0,
+                  50
+                )}...</p></div></div>`
+            )
+            .join("");
+          container.querySelectorAll(".project-card").forEach((card) => {
+            card.addEventListener("click", () => {
+              const id = parseInt(card.dataset.docId);
+              const doc = docsData.find((d) => d.id === id);
+              if (doc) showDocDetail(doc);
+            });
+          });
+          observeNewFadeElements();
+        }
+        function showProjectDetail(project) {
+          currentProject = project;
+          document
+            .querySelectorAll(".page-container")
+            .forEach((el) => (el.style.display = "none"));
+          document.getElementById("project-detail-page").style.display =
+            "block";
+          const container = document.getElementById("projectDetailContainer");
+          let filesHtml = "",
+            stepsHtml = "";
+          project.files.forEach((file, idx) => {
+            filesHtml += `<span class="code-file-tab ${
+              idx === 0 ? "active" : ""
+            }" data-file-index="${idx}">${file.filename}</span>`;
+          });
+          project.steps.forEach((step, idx) => {
+            stepsHtml += `<li class="step-item"><h4>Step ${idx + 1}: ${
+              step.title
+            }</h4><p>${step.description}</p></li>`;
+          });
+          container.innerHTML = `<h3>${project.title}</h3><div class="project-meta"><span class="difficulty ${project.difficulty}">${project.difficulty}</span></div><p>${project.description}</p><h4>Code Files</h4><div class="code-files" id="projectFileTabs">${filesHtml}</div><div class="code-display" id="projectCodeDisplay">${project.files[0].content}</div><h4>Step-by-Step Instructions</h4><ul class="steps-list">${stepsHtml}</ul>`;
+          document
+            .querySelectorAll("#projectFileTabs .code-file-tab")
+            .forEach((tab) => {
+              tab.addEventListener("click", () => {
+                document
+                  .querySelectorAll("#projectFileTabs .code-file-tab")
+                  .forEach((t) => t.classList.remove("active"));
+                tab.classList.add("active");
+                const idx = parseInt(tab.dataset.fileIndex);
+                document.getElementById("projectCodeDisplay").textContent =
+                  project.files[idx].content;
+              });
+            });
+        }
+        function showTemplateDetail(template) {
+          currentTemplate = template;
+          document
+            .querySelectorAll(".page-container")
+            .forEach((el) => (el.style.display = "none"));
+          document.getElementById("template-detail-page").style.display =
+            "block";
+          const container = document.getElementById("templateDetailContainer");
+          let filesHtml = "",
+            stepsHtml = "";
+          template.files.forEach((file, idx) => {
+            filesHtml += `<span class="code-file-tab ${
+              idx === 0 ? "active" : ""
+            }" data-file-index="${idx}">${file.filename}</span>`;
+          });
+          template.steps.forEach((step, idx) => {
+            stepsHtml += `<li class="step-item"><h4>Step ${idx + 1}: ${
+              step.title
+            }</h4><p>${step.description}</p></li>`;
+          });
+          container.innerHTML = `<h3>${template.name}</h3><div class="project-meta"><span class="difficulty ${template.difficulty}">${template.difficulty}</span></div><p>${template.description}</p><h4>Code Files</h4><div class="code-files" id="templateFileTabs">${filesHtml}</div><div class="code-display" id="templateCodeDisplay">${template.files[0].content}</div><h4>Step-by-Step</h4><ul class="steps-list">${stepsHtml}</ul>`;
+          document
+            .querySelectorAll("#templateFileTabs .code-file-tab")
+            .forEach((tab) => {
+              tab.addEventListener("click", () => {
+                document
+                  .querySelectorAll("#templateFileTabs .code-file-tab")
+                  .forEach((t) => t.classList.remove("active"));
+                tab.classList.add("active");
+                const idx = parseInt(tab.dataset.fileIndex);
+                document.getElementById("templateCodeDisplay").textContent =
+                  template.files[idx].content;
+              });
+            });
+        }
+        function showDocDetail(doc) {
+          currentDoc = doc;
+          document
+            .querySelectorAll(".page-container")
+            .forEach((el) => (el.style.display = "none"));
+          document.getElementById("doc-detail-page").style.display = "block";
+          const container = document.getElementById("docDetailContainer");
+          let sectionsHtml = "";
+          doc.sections.forEach((s) => {
+            sectionsHtml += `<div class="step-item"><h4>${s.subtitle}</h4><p>${s.content}</p></div>`;
+          });
+          container.innerHTML = `<h3>${doc.title}</h3><div class="docs-sections">${sectionsHtml}</div>`;
+        }
+
+        // ==================== PAGE NAVIGATION ====================
+        function showPage(pageId) {
+          document.getElementById("home-content").style.display = "none";
+          document.getElementById("ide-container").style.display = "none";
+          document
+            .querySelectorAll(".page-container")
+            .forEach((el) => (el.style.display = "none"));
+          if (pageId === "home") {
+            showHome();
+            return;
+          }
+          const page = document.getElementById(pageId + "-page");
+          if (page) {
+            page.style.display = "block";
+            if (pageId === "features") renderFeatures("featuresFullGrid");
+            else if (pageId === "projects")
+              renderProjectsGrid("projectsFullGrid");
+            else if (pageId === "templates")
+              renderTemplatesGrid("templatesFullGrid");
+            else if (pageId === "docs") renderDocsGrid("docsFullGrid");
+            else if (pageId === "signin") updateAuthUI();
+          } else showHome();
+        }
+        function showHome() {
+          document.getElementById("home-content").style.display = "block";
+          document.getElementById("ide-container").style.display = "none";
+          document
+            .querySelectorAll(".page-container")
+            .forEach((el) => (el.style.display = "none"));
+          renderFeatures("featuresGrid");
+          renderProjectsGrid("projectsGrid", 3);
+        }
+        function showIDE() {
+          document.getElementById("home-content").style.display = "none";
+          document
+            .querySelectorAll(".page-container")
+            .forEach((el) => (el.style.display = "none"));
+          document.getElementById("ide-container").style.display = "flex";
+        }
+
+        // ==================== AUTH ====================
+        function updateAuthUI() {
+          if (currentUser) {
+            document.getElementById("authForm").style.display = "none";
+            document.getElementById("userInfo").style.display = "flex";
+            document.getElementById("userEmail").textContent =
+              currentUser.email;
+            document.getElementById("signInLink").textContent = "Account";
+          } else {
+            document.getElementById("authForm").style.display = "block";
+            document.getElementById("userInfo").style.display = "none";
+            document.getElementById("signInLink").textContent = "Sign In";
+          }
+        }
+        let isSignUp = false;
+        document.getElementById("authToggle")?.addEventListener("click", () => {
+          isSignUp = !isSignUp;
+          document.getElementById("authTitle").textContent = isSignUp
+            ? "Sign Up"
+            : "Sign In";
+          document.getElementById("authAction").textContent = isSignUp
+            ? "Sign Up"
+            : "Sign In";
+          document.getElementById("authToggle").textContent = isSignUp
+            ? "Already have an account? Sign In"
+            : "Don't have an account? Sign Up";
+        });
+        document.getElementById("authAction")?.addEventListener("click", () => {
+          const email = document.getElementById("authEmail").value.trim();
+          const password = document.getElementById("authPassword").value.trim();
+          if (!email || !password) {
+            alert("Please fill in both fields.");
+            return;
+          }
+          if (isSignUp) {
+            currentUser = { email };
+            localStorage.setItem("povUser", JSON.stringify(currentUser));
+            alert("Sign up successful!");
+          } else {
+            currentUser = { email };
+            localStorage.setItem("povUser", JSON.stringify(currentUser));
+            alert("Sign in successful!");
+          }
+          updateAuthUI();
+          showHome();
+        });
+        document.getElementById("signOutBtn")?.addEventListener("click", () => {
+          currentUser = null;
+          localStorage.removeItem("povUser");
+          updateAuthUI();
+          showHome();
+        });
+
+        // ==================== EVENT LISTENERS ====================
+        document.querySelectorAll("[data-page]").forEach((link) => {
+          link.addEventListener("click", (e) => {
+            e.preventDefault();
+            showPage(link.dataset.page);
+          });
+        });
+        document.getElementById("logoHome").addEventListener("click", showHome);
+        document
+          .getElementById("brandHome")
+          .addEventListener("click", showHome);
+        document
+          .querySelectorAll(".ide-trigger")
+          .forEach((btn) => btn.addEventListener("click", showIDE));
+        document
+          .getElementById("backHomeBtn")
+          .addEventListener("click", showHome);
+        document
+          .getElementById("backToProjects")
+          .addEventListener("click", () => showPage("projects"));
+        document
+          .getElementById("backToTemplates")
+          .addEventListener("click", () => showPage("templates"));
+        document
+          .getElementById("backToDocs")
+          .addEventListener("click", () => showPage("docs"));
+
+        // ==================== MOBILE MENU TOGGLE ====================
+        const hamburgerBtn = document.getElementById("hamburgerBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+        if (hamburgerBtn) {
+          hamburgerBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("active");
+          });
+        }
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll("#mobileMenu a").forEach((link) => {
+          link.addEventListener("click", () => {
+            mobileMenu.classList.remove("active");
+          });
+        });
+
+        // ==================== ARDUINO CODE VALIDATION FUNCTION ====================
+        function validateArduinoCode(code) {
+          const errors = [];
+          const lines = code.split("\n");
+
+          // Check for setup and loop functions
+          if (!code.includes("void setup(")) {
+            errors.push("Missing void setup() function");
+          }
+          if (!code.includes("void loop(")) {
+            errors.push("Missing void loop() function");
+          }
+
+          // Check for unbalanced braces
+          let braceCount = 0;
+          for (let i = 0; i < code.length; i++) {
+            if (code[i] === "{") braceCount++;
+            if (code[i] === "}") braceCount--;
+          }
+          if (braceCount > 0) {
+            errors.push("Unbalanced braces: too many {");
+          } else if (braceCount < 0) {
+            errors.push("Unbalanced braces: too many }");
+          }
+
+          // Basic semicolon check (ignore preprocessor, comments, empty lines, and control structures)
+          const linesWithoutComments = code
+            .replace(/\/\/.*$/gm, "")
+            .replace(/\/\*.*?\*\//gs, "");
+          const codeLines = linesWithoutComments.split("\n");
+          codeLines.forEach((line, index) => {
+            line = line.trim();
+            if (line.length === 0) return;
+            if (line.startsWith("#")) return; // preprocessor
+            if (line.startsWith("//")) return; // comments
+            // Ignore lines that end with { or } or if/for/while without semicolon
+            if (line.endsWith("{") || line.endsWith("}")) return;
+            if (
+              line.startsWith("if") ||
+              line.startsWith("for") ||
+              line.startsWith("while") ||
+              line.startsWith("else")
+            )
+              return;
+            // If line contains something and doesn't end with semicolon, it might be an error
+            if (
+              !line.endsWith(";") &&
+              !line.startsWith("//") &&
+              !line.endsWith("{") &&
+              !line.endsWith("}")
+            ) {
+              errors.push(
+                `Possible missing semicolon at line ${
+                  index + 1
+                }: ${line.substring(0, 30)}...`
+              );
+            }
+          });
+
+          return errors;
+        }
+
+        // ==================== IDE FUNCTIONALITY ====================
+        const textarea = document.getElementById("codeEditor");
+        const editor = CodeMirror.fromTextArea(textarea, {
+          lineNumbers: true,
+          mode: "text/x-c++src",
+          theme: "dracula",
+          autoCloseBrackets: true,
+          matchBrackets: true,
+          indentUnit: 2,
+          tabSize: 2,
+          lineWrapping: true,
+        });
+        const defaultCode = `#include <Arduino.h>\n// Project: LED POV Display\nconst int LED_PINS[] = {2,3,4,5,6,7,8,9};\nconst int NUM_LEDS = 8;\nconst int HALL_SENSOR_PIN = 10;\nunsigned long lastRotation = 0;\nunsigned long rotationTime = 0;\nconst byte pattern[] = {\n    0b11111111,\n    0b10000001,\n    0b10111101,\n    0b10100101,\n    0b10111101,\n    0b10000001,\n};`;
+        editor.setValue(defaultCode);
+
+        const fileContents = {
+          "config.h":
+            "// Configuration\n#define LED_COUNT 8\n#define HALL_TRIGGER LOW",
+          "patterns.h":
+            "// Patterns\nconst byte heart[] = {0b00100100,0b01011010,0b10000001,0b10000001,0b01000010,0b00111100};",
+          "POV_Display.cpp": defaultCode,
+          "POV_Display.h":
+            "#ifndef POV_DISPLAY_H\n#define POV_DISPLAY_H\nvoid displayPattern(const byte* pattern, int len);\n#endif",
+          "platformio.ini":
+            "[env:uno]\nplatform = atmelavr\nboard = uno\nframework = arduino",
+          "README.md": "# POV Project",
+          mainline:
+            '// mainline\n#include "POV_Display.h"\nvoid setup() {}\nvoid loop() {}',
+        };
+        document
+          .querySelectorAll(".file-tree .file, .file-tree .folder")
+          .forEach((item) => {
+            item.addEventListener("click", (e) => {
+              e.stopPropagation();
+              document
+                .querySelectorAll(".file-tree li")
+                .forEach((li) => li.classList.remove("active"));
+              item.classList.add("active");
+              const path = item.getAttribute("data-path");
+              editor.setValue(
+                fileContents[path] || `// ${path}\n\n// (placeholder)`
+              );
+            });
+          });
+
+        const serialOut = document.getElementById("serialOutput");
+        const progressBar = document.getElementById("uploadProgress");
+        const progressFill = document.getElementById("progressFill");
+        function appendToSerial(text) {
+          serialOut.innerHTML += text + "\n";
+          serialOut.scrollTop = serialOut.scrollHeight;
+        }
+
+        // ==================== VERIFY BUTTON WITH VALIDATION ====================
+        document.getElementById("verifyBtn").addEventListener("click", () => {
+          const code = editor.getValue();
+          const errors = validateArduinoCode(code);
+          serialOut.innerHTML = ""; // clear
+          if (errors.length === 0) {
+            appendToSerial("> Compiling sketch...");
+            setTimeout(() => {
+              appendToSerial(
+                "> Sketch uses 5120 bytes (16%) of program storage space."
+              );
+              appendToSerial(
+                "> Global variables use 324 bytes (3%) of dynamic memory."
+              );
+              appendToSerial("✓ Verification successful. Code is correct.");
+            }, 800);
+          } else {
+            appendToSerial("✗ Verification failed:");
+            errors.forEach((err) => appendToSerial(`  - ${err}`));
+            appendToSerial("> Please fix the errors and verify again.");
+          }
+        });
+
+        // ==================== UPLOAD BUTTON (with optional pre-verification) ====================
+        document.getElementById("uploadBtn").addEventListener("click", () => {
+          const code = editor.getValue();
+          const errors = validateArduinoCode(code);
+          serialOut.innerHTML = "";
+          if (errors.length > 0) {
+            appendToSerial("✗ Upload aborted: Code contains errors.");
+            errors.forEach((err) => appendToSerial(`  - ${err}`));
+            return;
+          }
+          appendToSerial("> Compiling sketch...");
+          setTimeout(() => {
+            appendToSerial("> Sketch uses 5120 bytes (16%).");
+            appendToSerial("> Uploading...");
+            progressBar.style.display = "block";
+            let width = 0;
+            const interval = setInterval(() => {
+              width += 10;
+              progressFill.style.width = width + "%";
+              if (width >= 100) {
+                clearInterval(interval);
+                setTimeout(() => {
+                  progressBar.style.display = "none";
+                  progressFill.style.width = "0%";
+                  appendToSerial("✓ code uploaded successfully");
+                }, 500);
+              }
+            }, 200);
+          }, 800);
+        });
+
+        document.getElementById("newBtn").addEventListener("click", () => {
+          editor.setValue("// New sketch\nvoid setup() {}\nvoid loop() {}");
+        });
+        document.getElementById("saveBtn").addEventListener("click", () => {
+          appendToSerial("> Sketch saved.");
+        });
+        document.getElementById("openFileBtn").addEventListener("click", () => {
+          alert(
+            "File open simulation - in a real app you would select a file."
+          );
+        });
+
+        const boardSelect = document.getElementById("boardSelect");
+        const portSelect = document.getElementById("portSelect");
+        const baudSelect = document.getElementById("baudSelect");
+        const portDisplay = document.getElementById("portDisplay");
+        const boardStatus = document.getElementById("boardStatus");
+        const baudStatus = document.getElementById("baudStatus");
+        function updateStatus() {
+          portDisplay.innerText = `${boardSelect.value} ${portSelect.value}`;
+          boardStatus.innerText = `✅ ${boardSelect.value.split(" ")[0]} on ${
+            portSelect.value
+          }`;
+          baudStatus.innerText = `⚡ ${baudSelect.value}`;
+        }
+        boardSelect.addEventListener("change", updateStatus);
+        portSelect.addEventListener("change", updateStatus);
+        baudSelect.addEventListener("change", updateStatus);
+        document
+          .getElementById("refreshPorts")
+          .addEventListener("click", () => {
+            serialOut.innerHTML =
+              "> Refreshing COM ports...\n> Available: COM1, COM2, COM3, COM4, COM5";
+          });
+        updateStatus();
+
+        // ==================== PUTTER AI INTEGRATION (serverless) ====================
+        const aiUserInput = document.getElementById("aiUserInput");
+        const aiResponse = document.getElementById("aiResponse");
+        const aiGenerateBtn = document.getElementById("aiGenerateBtn");
+        const suggestionSpans = document.querySelectorAll(
+          ".ai-suggestions span"
+        );
+
+        // Fallback knowledge base (if Putter fails)
+        const knowledgeBase = [
+          {
+            keywords: ["heart", "pattern"],
+            response:
+              "// POV heart pattern (8x8)\nconst byte heart[8] = {\n  0b00000000,\n  0b01100110,\n  0b11111111,\n  0b11111111,\n  0b01111110,\n  0b00111100,\n  0b00011000,\n  0b00000000\n};",
+          },
+          {
+            keywords: ["fan", "led fan"],
+            response:
+              "// LED Fan POV example\nconst int ledPins[] = {2,3,4,5,6,7,8,9};\nconst int hallPin = 10;\nvoid setup() { /* ... */ }",
+          },
+          {
+            keywords: ["esp32", "wifi"],
+            response:
+              '// ESP32 WiFi setup\n#include <WiFi.h>\nconst char* ssid = "yourSSID";\nvoid setup() { WiFi.begin(ssid, password); }',
+          },
+          {
+            keywords: ["hall", "sensor"],
+            response:
+              "// Hall sensor interrupt\nattachInterrupt(digitalPinToInterrupt(hallPin), isr, FALLING);",
+          },
+        ];
+        function getFallbackResponse(prompt) {
+          const lower = prompt.toLowerCase();
+          for (let entry of knowledgeBase) {
+            if (entry.keywords.some((kw) => lower.includes(kw)))
+              return entry.response;
+          }
+          return "I can help with POV patterns, Arduino code, ESP32 setup, hall sensor usage, and more. Please be more specific.";
+        }
+
+        aiGenerateBtn.addEventListener("click", async () => {
+          const prompt = aiUserInput.value.trim();
+          if (!prompt) {
+            aiResponse.innerHTML = "Please enter a question.";
+            return;
+          }
+          aiGenerateBtn.disabled = true;
+          aiResponse.innerHTML =
+            '<span class="typing-indicator">🧠 Putter AI is thinking...</span>';
+          try {
+            // Use puter.ai.chat with streaming, model: 'gemini-2.5-flash-lite' as in example
+            const resp = await puter.ai.chat(prompt, {
+              model: "gemini-2.5-flash-lite",
+              stream: true,
+            });
+            aiResponse.innerHTML = ""; // clear
+            for await (const part of resp) {
+              if (part?.text) {
+                // Append text, replace newlines with <br> for display
+                aiResponse.innerHTML += part.text.replace(/\n/g, "<br>");
+              }
+            }
+          } catch (error) {
+            console.error(error);
+            aiResponse.innerHTML = `Error: ${error.message}. Using fallback response.`;
+            const fallback = getFallbackResponse(prompt);
+            // Simple typing effect for fallback
+            aiResponse.innerHTML = "";
+            let i = 0;
+            const interval = setInterval(() => {
+              if (i < fallback.length) {
+                aiResponse.innerHTML += fallback.charAt(i);
+                i++;
+              } else clearInterval(interval);
+            }, 15);
+          } finally {
+            aiGenerateBtn.disabled = false;
+          }
+        });
+
+        suggestionSpans.forEach((span) => {
+          span.addEventListener("click", () => {
+            aiUserInput.value = span.getAttribute("data-prompt");
+            aiGenerateBtn.click();
+          });
+        });
+
+        // ==================== FADE-UP OBSERVER ====================
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) entry.target.classList.add("visible");
+            });
+          },
+          { threshold: 0.15 }
+        );
+        function observeNewFadeElements() {
+          document.querySelectorAll(".fade-up:not(.observed)").forEach((el) => {
+            el.classList.add("observed");
+            observer.observe(el);
+          });
+        }
+
+        // ==================== INITIAL RENDER ====================
+        renderFeatures("featuresGrid");
+        renderProjectsGrid("projectsGrid", 3);
+        updateAuthUI();
+        observeNewFadeElements();
+      })();
+    </script>
+  </body>
+</html>
